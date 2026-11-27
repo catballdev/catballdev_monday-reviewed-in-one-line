@@ -2,9 +2,11 @@
 """Read line.txt and write its exact contents to entry.txt in the output directory."""
 
 import os
+from pathlib import Path
 
-# Read the one-line entry from line.txt
-with open("line.txt", "r", encoding="utf-8") as f:
+# Read the one-line entry from line.txt relative to this script's location
+line_path = Path(__file__).resolve().parent / "line.txt"
+with open(line_path, "r", encoding="utf-8") as f:
     content = f.read()
 
 # Determine output directory: honour MAKEFUN_OUTPUT_DIR or default to /output
